@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistem Informasi Tahfidz SDIT Mafatih</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- SheetJS -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-emerald-50">
+
+<!-- ========================================================= -->
+<!-- LOGIN -->
+<!-- ========================================================= -->
+
+<section
+id="login-page"
+class="min-h-screen flex items-center justify-center p-6">
+
+<div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-8">
+
+<div class="text-center mb-8">
+
+<h1 class="text-4xl font-bold text-emerald-700">
+
+🕌 Sistem Informasi Tahfidz
+
+</h1>
+
+<p class="text-gray-500 mt-2">
+
+SDIT Mafatih
+
+</p>
+
+</div>
+
+<form id="loginForm" class="space-y-5">
+
+<div>
+
+<label class="font-semibold block mb-2">
+
+Email
+
+</label>
+
+<input
+id="email"
+type="email"
+placeholder="Masukkan Email"
+class="w-full border rounded-lg p-3">
+
+</div>
+
+<div>
+
+<label class="font-semibold block mb-2">
+
+Password
+
+</label>
+
+<input
+id="password"
+type="password"
+placeholder="Masukkan Password"
+class="w-full border rounded-lg p-3">
+
+</div>
+
+<button
+
+class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-lg">
+
+LOGIN
+
+</button>
+
+</form>
+
+<div class="mt-8">
+
+<h3 class="font-bold mb-2">
+
+Demo User
+
+</h3>
+
+<ul class="text-sm space-y-2">
+
+<li>
+Admin :
+admin@sdit.com
+</li>
+
+<li>
+Guru :
+guru@sdit.com
+</li>
+
+<li>
+Ortu :
+ortu@sdit.com
+</li>
+
+<li>
+Password :
+123
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- ADMIN DASHBOARD -->
+<!-- ========================================================= -->
+
+<section
+id="admin-dashboard"
+class="hidden">
+
+<header class="bg-emerald-700 text-white">
+
+<div class="max-w-7xl mx-auto flex justify-between items-center p-5">
+
+<div>
+
+<h2 class="text-3xl font-bold">
+
+Dashboard Admin
+
+</h2>
+
+<p>
+
+Sistem Informasi Tahfidz SDIT Mafatih
+
+</p>
+
+</div>
+
+<div class="flex gap-3">
+
+<button
+
+onclick="exportToExcel()"
+
+class="bg-yellow-500 px-5 py-2 rounded">
+
+Export Excel
+
+</button>
+
+<button
+
+onclick="handleLogout()"
+
+class="bg-red-600 px-5 py-2 rounded">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+<main class="max-w-7xl mx-auto p-6">
+
+<!-- CARD -->
+
+<div class="grid lg:grid-cols-4 md:grid-cols-2 gap-5">
+
+<div class="bg-white rounded-xl shadow p-6">
+
+<h3 class="font-bold">
+
+Jumlah Guru
+
+</h3>
+
+<p
+id="guru-count"
+class="text-4xl mt-3 font-bold text-emerald-700">
+
+0
+
+</p>
+
+</div>
+
+<div class="bg-white rounded-xl shadow p-6">
+
+<h3 class="font-bold">
+
+Jumlah Siswa
+
+</h3>
+
+<p
+id="student-count"
+class="text-4xl mt-3 font-bold text-blue-600">
+
+0
+
+</p>
+
+</div>
+
+<div class="bg-white rounded-xl shadow p-6">
+
+<h3 class="font-bold">
+
+Jumlah Setoran
+
+</h3>
+
+<p
+id="log-count"
+class="text-4xl mt-3 font-bold text-yellow-600">
+
+0
+
+</p>
+
+</div>
+
+<div class="bg-white rounded-xl shadow p-6">
+
+<h3 class="font-bold">
+
+Jumlah Orang Tua
+
+</h3>
+
+<p
+id="ortu-count"
+class="text-4xl mt-3 font-bold text-pink-600">
+
+0
+
+</p>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+
+<div class="bg-white rounded-xl shadow mt-8">
+
+<div class="flex justify-between items-center p-5 border-b">
+
+<h3 class="text-2xl font-bold">
+
+Manajemen User
+
+</h3>
+
+<button
+
+onclick="openUserModal()"
+
+class="bg-emerald-600 text-white px-5 py-2 rounded-lg">
+
+Tambah User
+
+</button>
+
+</div>
+
+<div class="overflow-auto">
+
+<table class="w-full">
+
+<thead class="bg-emerald-100">
+
+<tr>
+
+<th class="p-3">Nama</th>
+<th>Email</th>
+<th>Role</th>
+<th>Aksi</th>
+
+</tr>
+
+</thead>
+
+<tbody id="user-table">
+
+<!-- Javascript -->
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+
+<div class="bg-white rounded-xl shadow mt-8">
+
+<div class="p-5 border-b">
+
+<h3 class="text-2xl font-bold">
+
+Monitoring Tahfidz
+
+</h3>
+
+</div>
+
+<div class="overflow-auto">
+
+<table class="w-full">
+
+<thead class="bg-yellow-100">
+
+<tr>
+
+<th class="p-3">Tanggal</th>
+
+<th>Guru</th>
+
+<th>Siswa</th>
+
+<th>Kelompok</th>
+
+<th>Juz</th>
+
+<th>Surah</th>
+
+<th>Ayat</th>
+
+<th>Status</th>
+
+<th>Jenis</th>
+
+</tr>
+
+</thead>
+
+<tbody id="admin-log-table">
+
+<!-- Javascript -->
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+
+<div class="bg-white rounded-xl shadow mt-8">
+
+<div class="p-5 border-b">
+
+<h3 class="text-2xl font-bold">
+
+Daftar Siswa
+
+</h3>
+
+</div>
+
+<div class="overflow-auto">
+
+<table class="w-full">
+
+<thead class="bg-blue-100">
+
+<tr>
+
+<th class="p-3">Nama</th>
+
+<th>Kelompok</th>
+
+<th>Juz</th>
+
+<th>Total Hafalan</th>
+
+<th>Progress</th>
+
+</tr>
+
+</thead>
+
+<tbody id="student-table">
+
+<!-- Javascript -->
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</main>
+
+</section>
+<!-- ========================================================= -->
+<!-- DASHBOARD GURU -->
+<!-- ========================================================= -->
+
+<section id="guru-dashboard" class="hidden">
+
+    <!-- Header -->
+
+    <header class="bg-emerald-700 text-white shadow">
+
+        <div class="max-w-7xl mx-auto flex justify-between items-center p-5">
+
+            <div>
+
+                <h2 class="text-3xl font-bold">
+
+                    Dashboard Guru Tahfidz
+
+                </h2>
+
+                <p>
+
+                    Input Hafalan Santri
+
+                </p>
+
+            </div>
+
+            <div class="flex gap-3">
+
+                <button
+                    onclick="exportGuruExcel()"
+                    class="bg-yellow-500 px-5 py-2 rounded-lg">
+
+                    Download Excel
+
+                </button>
+
+                <button
+                    onclick="handleLogout()"
+                    class="bg-red-600 px-5 py-2 rounded-lg">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6">
+
+        <!-- ============================= -->
+
+        <!-- Statistik -->
+
+        <!-- ============================= -->
+
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-5 mb-8">
+
+            <div class="bg-white rounded-xl shadow p-5">
+
+                <h3 class="font-semibold">
+
+                    Total Siswa
+
+                </h3>
+
+                <p id="guru-total-siswa"
+
+                    class="text-4xl mt-3 font-bold text-emerald-700">
+
+                    0
+
+                </p>
+
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-5">
+
+                <h3 class="font-semibold">
+
+                    Total Setoran
+
+                </h3>
+
+                <p id="guru-total-log"
+
+                    class="text-4xl mt-3 font-bold text-blue-700">
+
+                    0
+
+                </p>
+
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-5">
+
+                <h3 class="font-semibold">
+
+                    Kelompok
+
+                </h3>
+
+                <p id="guru-group"
+
+                    class="text-xl mt-3 font-bold text-yellow-700">
+
+                    -
+
+                </p>
+
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-5">
+
+                <h3 class="font-semibold">
+
+                    Progress Hari Ini
+
+                </h3>
+
+                <p id="today-progress"
+
+                    class="text-4xl mt-3 font-bold text-purple-700">
+
+                    0
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ============================= -->
+
+        <!-- FORM INPUT -->
+
+        <!-- ============================= -->
+
+        <div class="bg-white rounded-xl shadow">
+
+            <div class="border-b p-5">
+
+                <h3 class="text-2xl font-bold">
+
+                    Form Input Tahfidz
+
+                </h3>
+
+            </div>
+
+            <div class="p-6">
+
+                <form id="tahfidzForm"
+
+                    class="grid lg:grid-cols-2 gap-6">
+
+                    <!-- Kelompok -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Kelompok
+
+                        </label>
+
+                        <select
+                            id="groupSelect"
+                            class="w-full border rounded-lg p-3">
+
+                        </select>
+
+                    </div>
+
+                    <!-- Siswa -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Nama Siswa
+
+                        </label>
+
+                        <select
+                            id="studentSelect"
+                            class="w-full border rounded-lg p-3">
+
+                        </select>
+
+                    </div>
+
+                    <!-- Juz -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Juz
+
+                        </label>
+
+                        <select
+                            id="juzSelect"
+                            class="w-full border rounded-lg p-3">
+
+                        </select>
+
+                    </div>
+
+                    <!-- Surah -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Surah
+
+                        </label>
+
+                        <select
+                            id="surahSelect"
+                            class="w-full border rounded-lg p-3">
+
+                        </select>
+
+                    </div>
+
+                    <!-- Ayat Awal -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Ayat Awal
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="ayatAwal"
+                            class="w-full border rounded-lg p-3">
+
+                    </div>
+
+                    <!-- Ayat Akhir -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Ayat Akhir
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="ayatAkhir"
+                            class="w-full border rounded-lg p-3">
+
+                    </div>
+
+                    <!-- Status -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Status
+
+                        </label>
+
+                        <div class="flex gap-5">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="status"
+                                    value="Lancar">
+
+                                Lancar
+
+                            </label>
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="status"
+                                    value="Mengulang">
+
+                                Mengulang
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Jenis -->
+
+                    <div>
+
+                        <label class="font-semibold block mb-2">
+
+                            Jenis Setoran
+
+                        </label>
+
+                        <div class="flex gap-5">
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="jenis"
+                                    value="Ziyadah">
+
+                                Ziyadah
+
+                            </label>
+
+                            <label>
+
+                                <input
+                                    type="radio"
+                                    name="jenis"
+                                    value="Murajaah">
+
+                                Murajaah
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Catatan -->
+
+                    <div class="lg:col-span-2">
+
+                        <label class="font-semibold block mb-2">
+
+                            Catatan Guru
+
+                        </label>
+
+                        <textarea
+                            id="catatan"
+                            rows="4"
+                            class="w-full border rounded-lg p-3"
+                            placeholder="Catatan..."></textarea>
+
+                    </div>
+
+                    <!-- Tombol -->
+
+                    <div class="lg:col-span-2">
+
+                        <button
+                            type="submit"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-lg">
+
+                            Simpan Setoran
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+                <!-- =========================================== -->
+        <!-- RIWAYAT SETORAN GURU -->
+        <!-- =========================================== -->
+
+        <div class="bg-white rounded-xl shadow mt-8">
+
+            <div class="flex justify-between items-center p-5 border-b">
+
+                <h3 class="text-2xl font-bold">
+
+                    Riwayat Setoran
+
+                </h3>
+
+                <div class="flex gap-3">
+
+                    <input
+                        type="date"
+                        id="filterTanggal"
+                        class="border rounded-lg p-2">
+
+                    <input
+                        type="text"
+                        id="searchSantriGuru"
+                        placeholder="Cari Nama Santri..."
+                        class="border rounded-lg p-2">
+
+                </div>
+
+            </div>
+
+            <div class="overflow-auto">
+
+                <table class="w-full">
+
+                    <thead class="bg-emerald-100">
+
+                        <tr>
+
+                            <th class="p-3">Tanggal</th>
+                            <th>Nama</th>
+                            <th>Kelompok</th>
+                            <th>Juz</th>
+                            <th>Surah</th>
+                            <th>Ayat</th>
+                            <th>Status</th>
+                            <th>Jenis</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="guru-log-table">
+
+                        <!-- Javascript -->
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- =========================================== -->
+        <!-- PROGRESS KELOMPOK -->
+        <!-- =========================================== -->
+
+        <div class="grid lg:grid-cols-2 gap-6 mt-8">
+
+            <div class="bg-white rounded-xl shadow p-6">
+
+                <h3 class="text-xl font-bold mb-5">
+
+                    Progress Kelompok
+
+                </h3>
+
+                <div id="groupProgress">
+
+                    <!-- Javascript -->
+
+                </div>
+
+            </div>
+
+            <div class="bg-white rounded-xl shadow p-6">
+
+                <h3 class="text-xl font-bold mb-5">
+
+                    Ranking Santri
+
+                </h3>
+
+                <div id="rankingSiswa">
+
+                    <!-- Javascript -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+<!-- ======================================================= -->
+<!-- DASHBOARD ORANG TUA -->
+<!-- ======================================================= -->
+
+<section id="ortu-dashboard" class="hidden">
+
+<header class="bg-emerald-700 text-white">
+
+<div class="max-w-7xl mx-auto flex justify-between items-center p-5">
+
+<div>
+
+<h2 class="text-3xl font-bold">
+
+Dashboard Orang Tua
+
+</h2>
+
+<p>
+
+Monitoring Hafalan Anak
+
+</p>
+
+</div>
+
+<button
+
+onclick="handleLogout()"
+
+class="bg-red-600 px-5 py-2 rounded-lg">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+<main class="max-w-6xl mx-auto p-6">
+
+<!-- ================================= -->
+
+<div class="bg-white rounded-xl shadow p-6">
+
+<h3 class="text-2xl font-bold mb-5">
+
+Cari Data Santri
+
+</h3>
+
+<div class="flex gap-3">
+
+<input
+
+type="text"
+
+id="searchStudent"
+
+placeholder="Masukkan Nama Santri"
+
+class="flex-1 border rounded-lg p-3">
+
+<button
+
+onclick="searchStudent()"
+
+class="bg-emerald-600 text-white px-6 rounded-lg">
+
+Cari
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+
+<div
+
+id="studentResult"
+
+class="hidden mt-8">
+
+<div class="bg-white rounded-xl shadow p-6">
+
+<div class="flex justify-between">
+
+<div>
+
+<h2
+
+id="ortuNama"
+
+class="text-3xl font-bold">
+
+-
+
+</h2>
+
+<p
+
+id="ortuKelompok"
+
+class="text-gray-500">
+
+-
+
+</p>
+
+</div>
+
+<div>
+
+<p class="text-sm text-gray-500">
+
+Total Hafalan
+
+</p>
+
+<p
+
+id="totalHafalan"
+
+class="text-4xl font-bold text-emerald-700">
+
+0
+
+</p>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+
+<div class="mt-8">
+
+<div class="flex justify-between mb-2">
+
+<span>
+
+Progress Juz 30
+
+</span>
+
+<span id="progressText">
+
+0%
+
+</span>
+
+</div>
+
+<div
+
+class="w-full bg-gray-200 rounded-full h-6">
+
+<div
+
+id="progressBar"
+
+class="bg-emerald-600 h-6 rounded-full"
+
+style="width:0%">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================================= -->
+
+<div class="grid md:grid-cols-3 gap-5 mt-8">
+
+<div class="bg-emerald-50 rounded-xl p-5">
+
+<h3 class="font-semibold">
+
+Juz Terakhir
+
+</h3>
+
+<p
+
+id="lastJuz"
+
+class="text-2xl font-bold">
+
+-
+
+</p>
+
+</div>
+
+<div class="bg-yellow-50 rounded-xl p-5">
+
+<h3 class="font-semibold">
+
+Surah Terakhir
+
+</h3>
+
+<p
+
+id="lastSurah"
+
+class="text-2xl font-bold">
+
+-
+
+</p>
+
+</div>
+
+<div class="bg-blue-50 rounded-xl p-5">
+
+<h3 class="font-semibold">
+
+Status Terakhir
+
+</h3>
+
+<p
+
+id="lastStatus"
+
+class="text-2xl font-bold">
+
+-
+
+</p>
+
+</div>
+
+</div>
+                <!-- ========================================= -->
+                <!-- Statistik Hafalan -->
+                <!-- ========================================= -->
+
+                <div class="mt-8">
+
+                    <h3 class="text-2xl font-bold mb-5">
+
+                        Statistik Hafalan
+
+                    </h3>
+
+                    <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-5">
+
+                        <div class="bg-emerald-50 rounded-xl p-5">
+
+                            <h4 class="font-semibold">
+
+                                Total Setoran
+
+                            </h4>
+
+                            <p
+                                id="ortuTotalSetoran"
+                                class="text-4xl font-bold text-emerald-700 mt-3">
+
+                                0
+
+                            </p>
+
+                        </div>
+
+                        <div class="bg-blue-50 rounded-xl p-5">
+
+                            <h4 class="font-semibold">
+
+                                Ziyadah
+
+                            </h4>
+
+                            <p
+                                id="ortuZiyadah"
+                                class="text-4xl font-bold text-blue-700 mt-3">
+
+                                0
+
+                            </p>
+
+                        </div>
+
+                        <div class="bg-yellow-50 rounded-xl p-5">
+
+                            <h4 class="font-semibold">
+
+                                Muraja'ah
+
+                            </h4>
+
+                            <p
+                                id="ortuMurajaah"
+                                class="text-4xl font-bold text-yellow-600 mt-3">
+
+                                0
+
+                            </p>
+
+                        </div>
+
+                        <div class="bg-purple-50 rounded-xl p-5">
+
+                            <h4 class="font-semibold">
+
+                                Persentase Hafalan
+
+                            </h4>
+
+                            <p
+                                id="ortuPersen"
+                                class="text-4xl font-bold text-purple-700 mt-3">
+
+                                0%
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- Riwayat Hafalan -->
+                <!-- ========================================= -->
+
+                <div class="mt-10">
+
+                    <h3 class="text-2xl font-bold mb-5">
+
+                        Riwayat Hafalan
+
+                    </h3>
+
+                    <div class="overflow-auto rounded-xl border">
+
+                        <table class="w-full">
+
+                            <thead class="bg-emerald-100">
+
+                                <tr>
+
+                                    <th class="p-3">Tanggal</th>
+                                    <th>Juz</th>
+                                    <th>Surah</th>
+                                    <th>Ayat</th>
+                                    <th>Status</th>
+                                    <th>Jenis</th>
+                                    <th>Guru</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="ortu-history-table">
+
+                                <!-- Javascript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- Target Hafalan -->
+                <!-- ========================================= -->
+
+                <div class="mt-10">
+
+                    <h3 class="text-2xl font-bold mb-5">
+
+                        Target Hafalan
+
+                    </h3>
+
+                    <div class="grid lg:grid-cols-3 gap-5">
+
+                        <div class="bg-white border rounded-xl p-5">
+
+                            <h4 class="font-bold">
+
+                                Target Bulan Ini
+
+                            </h4>
+
+                            <p
+                                id="targetBulanan"
+                                class="text-3xl font-bold text-emerald-700 mt-4">
+
+                                -
+
+                            </p>
+
+                        </div>
+
+                        <div class="bg-white border rounded-xl p-5">
+
+                            <h4 class="font-bold">
+
+                                Capaian Saat Ini
+
+                            </h4>
+
+                            <p
+                                id="capaianBulanan"
+                                class="text-3xl font-bold text-blue-700 mt-4">
+
+                                -
+
+                            </p>
+
+                        </div>
+
+                        <div class="bg-white border rounded-xl p-5">
+
+                            <h4 class="font-bold">
+
+                                Status Target
+
+                            </h4>
+
+                            <p
+                                id="statusTarget"
+                                class="text-3xl font-bold text-yellow-600 mt-4">
+
+                                -
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ========================================= -->
+                <!-- Catatan Guru -->
+                <!-- ========================================= -->
+
+                <div class="mt-10">
+
+                    <h3 class="text-2xl font-bold mb-5">
+
+                        Catatan Guru Tahfidz
+
+                    </h3>
+
+                    <div
+                        id="catatanGuruContainer"
+                        class="bg-yellow-50 border border-yellow-200 rounded-xl p-5">
+
+                        <p
+                            id="catatanGuruText"
+                            class="text-gray-700">
+
+                            Belum ada catatan.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+<!-- ========================================================= -->
+<!-- MODAL TAMBAH USER -->
+<!-- ========================================================= -->
+
+<div
+    id="userModal"
+    class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl">
+
+        <div class="flex justify-between items-center border-b p-5">
+
+            <h2 class="text-2xl font-bold text-emerald-700">
+
+                Tambah User
+
+            </h2>
+
+            <button
+                onclick="closeUserModal()"
+                class="text-red-600 text-2xl">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <form id="userForm" class="p-6 space-y-5">
+
+            <div>
+
+                <label class="block font-semibold mb-2">
+
+                    Nama Lengkap
+
+                </label>
+
+                <input
+                    id="userName"
+                    type="text"
+                    class="w-full border rounded-lg p-3">
+
+            </div>
+
+            <div>
+
+                <label class="block font-semibold mb-2">
+
+                    Email
+
+                </label>
+
+                <input
+                    id="userEmail"
+                    type="email"
+                    class="w-full border rounded-lg p-3">
+
+            </div>
+
+            <div>
+
+                <label class="block font-semibold mb-2">
+
+                    Password
+
+                </label>
+
+                <input
+                    id="userPassword"
+                    type="password"
+                    class="w-full border rounded-lg p-3">
+
+            </div>
+
+            <div>
+
+                <label class="block font-semibold mb-2">
+
+                    Role
+
+                </label>
+
+                <select
+                    id="userRole"
+                    class="w-full border rounded-lg p-3">
+
+                    <option value="guru">
+
+                        Guru
+
+                    </option>
+
+                    <option value="ortu">
+
+                        Orang Tua
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="flex justify-end gap-3">
+
+                <button
+                    type="button"
+                    onclick="closeUserModal()"
+                    class="px-5 py-2 rounded-lg bg-gray-200">
+
+                    Batal
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="px-6 py-2 rounded-lg bg-emerald-600 text-white">
+
+                    Simpan
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL KONFIRMASI HAPUS -->
+<!-- ========================================================= -->
+
+<div
+    id="deleteModal"
+    class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50">
+
+    <div class="bg-white rounded-xl p-6 w-full max-w-md">
+
+        <h3 class="text-xl font-bold text-red-600">
+
+            Hapus User
+
+        </h3>
+
+        <p class="mt-3 text-gray-600">
+
+            Apakah Anda yakin ingin menghapus user ini?
+
+        </p>
+
+        <div class="flex justify-end gap-3 mt-6">
+
+            <button
+                onclick="closeDeleteModal()"
+                class="bg-gray-300 px-5 py-2 rounded-lg">
+
+                Batal
+
+            </button>
+
+            <button
+                id="confirmDeleteBtn"
+                class="bg-red-600 text-white px-5 py-2 rounded-lg">
+
+                Hapus
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- LOADING OVERLAY -->
+<!-- ========================================================= -->
+
+<div
+    id="loadingOverlay"
+    class="fixed inset-0 bg-white/80 hidden items-center justify-center z-[9999]">
+
+    <div class="text-center">
+
+        <div
+            class="w-16 h-16 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto">
+
+        </div>
+
+        <p class="mt-4 font-semibold text-emerald-700">
+
+            Memproses Data...
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ========================================================= -->
+<!-- TOAST NOTIFICATION -->
+<!-- ========================================================= -->
+
+<div
+    id="toastContainer"
+    class="fixed top-5 right-5 space-y-3 z-[9999]">
+
+    <!-- Notification dari JavaScript -->
+
+</div>
+
+<!-- ========================================================= -->
+<!-- FOOTER -->
+<!-- ========================================================= -->
+
+<footer class="bg-emerald-700 text-white mt-12">
+
+    <div class="max-w-7xl mx-auto py-8 px-6">
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div>
+
+                <h3 class="font-bold text-xl">
+
+                    SDIT Mafatih
+
+                </h3>
+
+                <p class="mt-3 text-sm">
+
+                    Sistem Informasi Monitoring Tahfidz Al-Qur'an
+                    berbasis Web menggunakan HTML, Tailwind CSS,
+                    JavaScript, LocalStorage, dan SheetJS.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h3 class="font-bold text-xl">
+
+                    Menu
+
+                </h3>
+
+                <ul class="mt-3 space-y-2 text-sm">
+
+                    <li>Dashboard</li>
+                    <li>Monitoring</li>
+                    <li>Data Tahfidz</li>
+                    <li>Export Excel</li>
+
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h3 class="font-bold text-xl">
+
+                    Developer
+
+                </h3>
+
+                <p class="mt-3 text-sm">
+
+                    Abdul Muiz Al-Faruq
+
+                </p>
+
+                <p class="text-sm">
+
+                    Sistem Informasi Tahfidz SDIT Mafatih
+
+                </p>
+
+                <p class="text-sm">
+
+                    © 2026
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>

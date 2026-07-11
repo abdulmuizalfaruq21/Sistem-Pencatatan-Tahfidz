@@ -1,0 +1,1002 @@
+/* ==========================================================
+   SISTEM INFORMASI TAHFIDZ SDIT MAFATIH
+   Author : Abdul Muiz Al-Faruq
+   Custom CSS
+   ========================================================== */
+
+:root{
+
+    --primary:#047857;
+    --primary-light:#10b981;
+    --gold:#d4af37;
+    --danger:#dc2626;
+    --warning:#f59e0b;
+    --info:#2563eb;
+
+    --bg:#f0fdf4;
+    --white:#ffffff;
+
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+
+    --radius:18px;
+
+    --transition:.3s;
+
+}
+
+/* ================================================= */
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--bg);
+    font-family:
+    "Segoe UI",
+    sans-serif;
+
+    color:#1f2937;
+
+}
+
+/* ================================================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:50px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#d1fae5;
+
+}
+
+/* ================================================= */
+
+section{
+
+    animation:fadeIn .4s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ================================================= */
+
+header{
+
+    box-shadow:var(--shadow);
+
+}
+
+header h2{
+
+    letter-spacing:.5px;
+
+}
+
+/* ================================================= */
+
+.card{
+
+    background:white;
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+/* ================================================= */
+
+table{
+
+    border-collapse:collapse;
+
+}
+
+table thead{
+
+    font-weight:bold;
+
+}
+
+table th{
+
+    padding:14px;
+
+}
+
+table td{
+
+    padding:14px;
+
+    border-top:1px solid #eee;
+
+}
+
+tbody tr{
+
+    transition:.25s;
+
+}
+
+tbody tr:hover{
+
+    background:#ecfdf5;
+
+}
+
+/* ================================================= */
+
+input,
+select,
+textarea{
+
+    transition:.3s;
+
+    outline:none;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+    0 0 0 4px
+
+    rgba(16,185,129,.2);
+
+}
+
+/* ================================================= */
+
+button{
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+button:active{
+
+    transform:scale(.98);
+
+}
+/* ==========================================================
+   MODAL
+========================================================== */
+
+.modal{
+    opacity:0;
+    visibility:hidden;
+    transition:all .3s ease;
+}
+
+.modal.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.modal-content{
+    transform:translateY(-30px);
+    transition:.35s ease;
+}
+
+.modal.show .modal-content{
+    transform:translateY(0);
+}
+
+/* ==========================================================
+   PROGRESS BAR
+========================================================== */
+
+.progress-bar{
+    width:100%;
+    height:22px;
+    background:#d1d5db;
+    border-radius:999px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary-light)
+    );
+    border-radius:999px;
+    transition:width .6s ease;
+}
+
+/* ==========================================================
+   BADGE
+========================================================== */
+
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+}
+
+.badge-success{
+    background:#dcfce7;
+    color:#15803d;
+}
+
+.badge-warning{
+    background:#fef3c7;
+    color:#b45309;
+}
+
+.badge-danger{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+.badge-info{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+/* ==========================================================
+   STAT CARD
+========================================================== */
+
+.stat-card{
+    transition:.3s;
+    border-left:6px solid var(--primary);
+}
+
+.stat-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 35px rgba(0,0,0,.12);
+}
+
+/* ==========================================================
+   RANKING CARD
+========================================================== */
+
+.rank-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    border-radius:16px;
+    background:#fff;
+    margin-bottom:15px;
+    box-shadow:var(--shadow);
+    transition:.3s;
+}
+
+.rank-card:hover{
+    transform:translateX(6px);
+}
+
+.rank-number{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--gold);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+
+/* ==========================================================
+   SEARCH
+========================================================== */
+
+.search-box{
+    position:relative;
+}
+
+.search-box input{
+    padding-left:45px;
+}
+
+.search-box svg{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#6b7280;
+}
+
+/* ==========================================================
+   TOAST
+========================================================== */
+
+.toast{
+    min-width:280px;
+    background:white;
+    padding:16px;
+    border-left:5px solid var(--primary);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+    animation:toastShow .35s ease;
+}
+
+@keyframes toastShow{
+
+    from{
+        opacity:0;
+        transform:translateX(100%);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+
+}
+
+/* ==========================================================
+   LOADING
+========================================================== */
+
+.loader-circle{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:6px solid #d1fae5;
+    border-top:6px solid var(--primary);
+    animation:spin .9s linear infinite;
+}
+
+@keyframes spin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+
+}
+
+/* ==========================================================
+   HOVER TABLE
+========================================================== */
+
+.table-hover tbody tr:hover{
+
+    background:#f0fdf4;
+
+}
+
+/* ==========================================================
+   PROFILE CARD
+========================================================== */
+
+.profile-card{
+
+    text-align:center;
+    padding:25px;
+
+}
+
+.profile-avatar{
+
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:var(--primary);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:34px;
+    font-weight:bold;
+    margin:auto;
+
+}
+
+/* ==========================================================
+   CARD TITLE
+========================================================== */
+
+.card-title{
+
+    color:var(--primary);
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:20px;
+
+}
+
+/* ==========================================================
+   CUSTOM SHADOW
+========================================================== */
+
+.shadow-soft{
+
+    box-shadow:
+
+    0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.shadow-hover:hover{
+
+    box-shadow:
+
+    0 18px 40px rgba(0,0,0,.15);
+
+}
+/* ==========================================================
+   CSS PART 3
+   Responsive • Dark Mode • Print • Dashboard Animation
+========================================================== */
+
+/* ================================
+   GLASS EFFECT
+================================ */
+
+.glass {
+
+    background: rgba(255,255,255,.7);
+
+    backdrop-filter: blur(15px);
+
+    -webkit-backdrop-filter: blur(15px);
+
+    border:1px solid rgba(255,255,255,.3);
+
+}
+
+/* ================================
+   FLOAT CARD
+================================ */
+
+.float-card{
+
+    transition:.35s ease;
+
+}
+
+.float-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.15);
+
+}
+
+/* ================================
+   BUTTON GRADIENT
+================================ */
+
+.btn-primary{
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #059669,
+
+        #10b981
+
+    );
+
+    color:white;
+
+    border:none;
+
+}
+
+.btn-primary:hover{
+
+    filter:brightness(1.05);
+
+}
+
+.btn-danger{
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #dc2626,
+
+        #ef4444
+
+    );
+
+    color:white;
+
+}
+
+.btn-warning{
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #f59e0b,
+
+        #fbbf24
+
+    );
+
+    color:white;
+
+}
+
+/* ================================
+   ICON BOX
+================================ */
+
+.icon-box{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    color:white;
+
+    background:var(--primary);
+
+}
+
+/* ================================
+   DASHBOARD GRID
+================================ */
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:20px;
+
+}
+
+/* ================================
+   PROGRESS ANIMATION
+================================ */
+
+@keyframes progressGrow{
+
+    from{
+
+        width:0;
+
+    }
+
+}
+
+.progress-fill{
+
+    animation:
+
+    progressGrow
+
+    1s ease;
+
+}
+
+/* ================================
+   TABLE STRIPED
+================================ */
+
+.table-striped tbody tr:nth-child(even){
+
+    background:#fafafa;
+
+}
+
+/* ================================
+   STATUS COLORS
+================================ */
+
+.status-lancar{
+
+    color:#16a34a;
+
+    font-weight:bold;
+
+}
+
+.status-mengulang{
+
+    color:#dc2626;
+
+    font-weight:bold;
+
+}
+
+.status-ziyadah{
+
+    color:#2563eb;
+
+    font-weight:bold;
+
+}
+
+.status-murajaah{
+
+    color:#ca8a04;
+
+    font-weight:bold;
+
+}
+
+/* ================================
+   ISLAMIC ORNAMENT
+================================ */
+
+.islamic-border{
+
+    position:relative;
+
+}
+
+.islamic-border::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:100%;
+
+    height:4px;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        #047857,
+
+        #d4af37,
+
+        #047857
+
+    );
+
+}
+
+/* ================================
+   PAGE TITLE
+================================ */
+
+.page-title{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    color:var(--primary);
+
+}
+
+.page-subtitle{
+
+    color:#6b7280;
+
+}
+
+/* ================================
+   DASHBOARD FADE
+================================ */
+
+.fade-up{
+
+    animation:
+
+    fadeUp .6s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+        translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media(max-width:1024px){
+
+.dashboard-grid{
+
+grid-template-columns:1fr 1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+
+text-align:center;
+
+}
+
+header .flex{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+table{
+
+font-size:14px;
+
+}
+
+th,td{
+
+padding:10px;
+
+}
+
+.dashboard-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.page-title{
+
+font-size:26px;
+
+}
+
+.icon-box{
+
+width:55px;
+
+height:55px;
+
+font-size:22px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+body{
+
+font-size:14px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+input,
+
+select,
+
+textarea{
+
+font-size:15px;
+
+}
+
+.card{
+
+padding:15px;
+
+}
+
+}
+
+/* ================================
+   DARK MODE
+================================ */
+
+.dark{
+
+background:#0f172a;
+
+color:white;
+
+}
+
+.dark .card,
+
+.dark table,
+
+.dark header,
+
+.dark footer,
+
+.dark .bg-white{
+
+background:#1e293b !important;
+
+color:white;
+
+}
+
+.dark input,
+
+.dark textarea,
+
+.dark select{
+
+background:#334155;
+
+color:white;
+
+border:1px solid #475569;
+
+}
+
+.dark table tbody tr:hover{
+
+background:#334155;
+
+}
+
+.dark .page-title{
+
+color:#34d399;
+
+}
+
+/* ================================
+   PRINT
+================================ */
+
+@media print{
+
+header,
+
+footer,
+
+button,
+
+#toastContainer,
+
+#loadingOverlay{
+
+display:none !important;
+
+}
+
+body{
+
+background:white;
+
+}
+
+table{
+
+font-size:12px;
+
+}
+
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer{
+
+margin-top:60px;
+
+}
+
+footer p{
+
+line-height:1.8;
+
+}
+
+/* ================================
+   END CSS
+================================ */
